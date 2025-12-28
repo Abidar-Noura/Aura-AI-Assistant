@@ -1,0 +1,106 @@
+:root {
+  --primary: #a855f7;
+  --bg-gradient: linear-gradient(135deg, #fdf4ff 0%, #fae8ff 100%);
+  --glass: rgba(255, 255, 255, 0.7);
+  --shadow: 0 8px 32px 0 rgba(168, 85, 247, 0.15);
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-gradient);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.app-container {
+  width: 375px; /* قياس الهاتف */
+  height: 700px;
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 40px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Voice Page Styles */
+.voice-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.voice-header h2 { color: var(--primary); margin-bottom: 5px; }
+.voice-header p { color: #666; font-size: 0.9rem; }
+
+.mic-container {
+  position: relative;
+  margin: 60px 0;
+}
+
+.mic-button {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: none;
+  background: white;
+  box-shadow: 0 10px 25px rgba(168, 85, 247, 0.3);
+  cursor: pointer;
+  z-index: 2;
+  position: relative;
+  transition: 0.3s;
+}
+
+.mic-button:active { transform: scale(0.9); }
+
+/* Animation fash katkon kattsme3 */
+.listening .mic-button {
+  animation: pulse-mic 1.5s infinite;
+}
+
+@keyframes pulse-mic {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); box-shadow: 0 0 40px rgba(168, 85, 247, 0.6); }
+  100% { transform: scale(1); }
+}
+
+/* Navigation Styles */
+.bottom-nav {
+  height: 80px;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  padding-bottom: 10px;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: #a1a1aa;
+  font-size: 0.75rem;
+  transition: 0.3s;
+}
+
+.nav-item.active {
+  color: var(--primary);
+}
+
+.nav-item.active svg {
+  background: #f3e8ff;
+  padding: 8px;
+  border-radius: 12px;
+}
